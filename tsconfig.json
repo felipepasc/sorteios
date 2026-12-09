@@ -1,0 +1,33 @@
+{
+    "$schema": "https://json.schemastore.org/tsconfig",
+    "files": [],
+    "references": [
+        {
+            "path": "./api"
+        },
+        {
+            "path": "./common"
+        },
+        {
+            "path": "./ui"
+        },
+        {
+            "path": "./app"
+        }
+    ],
+    "compilerOptions": {
+        "module": "NodeNext",
+        "moduleResolution": "NodeNext",
+        "target": "ES2024",
+        "lib": [
+            "es2024"
+        ],
+        "strict": true,
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "composite": true,
+        "declaration": true,
+        "declarationMap": true,
+        "sourceMap": true
+    }
+}
