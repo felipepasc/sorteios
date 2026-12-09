@@ -11,7 +11,7 @@ import { MagicLinkSent } from "@/components/account/MagicLinkSent";
 import { PRIMARY_BUTTON, SECONDARY_BUTTON, TEXT_LINK } from "@/components/account/styles";
 import { TextField } from "@/components/account/TextField";
 import { authClient } from "@/lib/auth-client";
-import { authErrorMessage, resolveAfterSignIn, useProfile } from "@/lib/utils/account";
+import { authErrorMessage, enterAccount, enterAccountErrorMessage, useProfile, withTimeout } from "@/lib/utils/account";
 import { clearReturnTo, isInternalPath, peekReturnTo, saveReturnTo } from "@/lib/utils/return-to";
 
 const LINK_ERROR = "Esse link não funcionou ou já venceu. Peça um novo abaixo.";
@@ -68,7 +68,12 @@ export function EntrarForm() {
     }, [profile, router]);
 
     async function goNext() {
-        router.replace(await resolveAfterSignIn());
+        try {
+            await enterAccount();
+        } catch (failure) {
+            setError(enterAccountErrorMessage(failure));
+            setBusy(false);
+        }
     }
 
     usePasskeyAutoFill(goNext);
@@ -78,10 +83,17 @@ export function EntrarForm() {
         setBusy(true);
         setError("");
 
-        const result = await authClient.signIn.email({
+        const result = await withTimeout(authClient.signIn.email({
             email,
             password,
-        });
+        })).catch((failure: unknown) => ({ error: null, failure }));
+
+        if ("failure" in result) {
+            setError(enterAccountErrorMessage(result.failure));
+            setBusy(false);
+
+            return;
+        }
 
         if (result.error) {
             setError(authErrorMessage(result.error, "Não deu para entrar agora. Tente de novo."));

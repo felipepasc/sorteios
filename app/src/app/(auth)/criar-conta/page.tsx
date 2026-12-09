@@ -9,7 +9,7 @@ import { AuthLayout } from "@/components/account/AuthLayout";
 import { PRIMARY_BUTTON, TEXT_LINK } from "@/components/account/styles";
 import { TextField } from "@/components/account/TextField";
 import { authClient } from "@/lib/auth-client";
-import { authErrorMessage, ONBOARDING_PATH, resolveAfterSignIn, useProfile } from "@/lib/utils/account";
+import { authErrorMessage, enterAccount, enterAccountErrorMessage, ONBOARDING_PATH, useProfile, withTimeout } from "@/lib/utils/account";
 import { peekReturnTo, saveReturnTo } from "@/lib/utils/return-to";
 
 export default function Page() {
@@ -37,20 +37,25 @@ export default function Page() {
         setBusy(true);
         setError("");
 
-        const result = await authClient.signUp.email({
-            name,
-            email,
-            password,
-        });
+        try {
+            const result = await withTimeout(authClient.signUp.email({
+                name,
+                email,
+                password,
+            }));
 
-        if (result.error) {
-            setError(authErrorMessage(result.error, "Não deu para criar a conta agora. Tente de novo."));
+            if (result.error) {
+                setError(authErrorMessage(result.error, "Não deu para criar a conta agora. Tente de novo."));
+                setBusy(false);
+
+                return;
+            }
+
+            await enterAccount();
+        } catch (failure) {
+            setError(enterAccountErrorMessage(failure));
             setBusy(false);
-
-            return;
         }
-
-        router.replace(await resolveAfterSignIn());
     }
 
     return (

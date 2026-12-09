@@ -81,7 +81,7 @@ export default function Page() {
             return;
         }
 
-        router.replace(consumeReturnTo());
+        window.location.assign(consumeReturnTo());
     }
 
     if (loadError) {

@@ -1,6 +1,7 @@
 import { mutate } from "swr";
 import type { Profile } from "@sorteios/common";
 import { getApi } from "@/lib/api";
+import { parseApiError } from "@/lib/api-error";
 import { refreshJwt } from "@/lib/auth-jwt";
 import { useApi } from "@/lib/swr";
 import { consumeReturnTo } from "@/lib/utils/return-to";
@@ -15,6 +16,50 @@ export function useProfile() {
         error,
         mutate,
     };
+}
+
+const STEP_TIMEOUT_MS = 15_000;
+
+export class SlowResponseError extends Error {
+    constructor() {
+        super("Demorou demais para responder. Confira a internet e tente de novo.");
+    }
+}
+
+/** Corta a espera de uma chamada que não volta, para o botão nunca ficar girando para sempre. */
+export async function withTimeout<T>(promise: Promise<T>, ms = STEP_TIMEOUT_MS): Promise<T> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    const timeout = new Promise<never>((_resolve, reject) => {
+        timer = setTimeout(() => reject(new SlowResponseError()), ms);
+    });
+
+    try {
+        return await Promise.race([promise, timeout]);
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+/**
+ * Depois de entrar: prepara a sessão e abre a próxima página com navegação completa, para o navegador já chegar lá
+ * com os cookies novos (a navegação do cliente às vezes ficava parada no celular).
+ */
+export async function enterAccount(): Promise<void> {
+    const path = await withTimeout(resolveAfterSignIn());
+
+    window.location.assign(path);
+}
+
+/** Frase para quando a conta entrou mas a página seguinte não abriu. */
+export function enterAccountErrorMessage(error: unknown): string {
+    if (error instanceof SlowResponseError) {
+        return error.message;
+    }
+
+    const parsed = parseApiError(error, "Não deu para abrir sua conta.");
+
+    return `${parsed.message} Toque em Entrar de novo.`;
 }
 
 /** Depois de entrar: garante o JWT e diz para onde ir (bem-vindo para conta nova, senão para onde a pessoa queria). */
