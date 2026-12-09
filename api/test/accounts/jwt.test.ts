@@ -26,7 +26,7 @@ describe("GET /api/auth-jwt", () => {
             headers: { cookie },
         });
 
-        const jwtCookie = response.cookies.find((item) => item.name === "auth_jwt");
+        const jwtCookie = response.cookies.find((item) => item.name === "sorteios_jwt");
 
         expect(response.statusCode).toBe(200);
         expect(jwtCookie?.httpOnly).toBe(true);

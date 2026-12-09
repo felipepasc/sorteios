@@ -1,10 +1,10 @@
 /**
- * O JWT fica num cookie httpOnly (`auth_jwt`) que o navegador manda sozinho. O JS só precisa saber quando renovar, e
- * para isso lê o cookie `auth_jwt_expires_at` (milissegundos). A renovação passa por uma promessa compartilhada: vários
+ * O JWT fica num cookie httpOnly (`sorteios_jwt`) que o navegador manda sozinho. O JS só precisa saber quando renovar, e
+ * para isso lê o cookie `sorteios_jwt_expires_at` (milissegundos). A renovação passa por uma promessa compartilhada: vários
  * gatilhos ao mesmo tempo viram uma chamada só.
  */
 
-const EXPIRES_COOKIE = "auth_jwt_expires_at";
+const EXPIRES_COOKIE = "sorteios_jwt_expires_at";
 const JWT_URL = "/api/auth-jwt";
 const REFRESH_WINDOW_MS = 3 * 60 * 1000;
 const POLL_INTERVAL_MS = 30_000;

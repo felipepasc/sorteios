@@ -112,9 +112,9 @@ describe("authenticate", () => {
             const { sessionCookie, jwtCookie } = await signedInWithJwt();
 
             const response = await signOut(sessionCookie, jwtCookie);
-            const cleared = response.cookies.filter((cookie) => cookie.name.startsWith("auth_jwt"));
+            const cleared = response.cookies.filter((cookie) => cookie.name.startsWith("sorteios_jwt"));
 
-            expect(cleared.map((cookie) => cookie.name).sort()).toEqual(["auth_jwt", "auth_jwt_expires_at"]);
+            expect(cleared.map((cookie) => cookie.name).sort()).toEqual(["sorteios_jwt", "sorteios_jwt_expires_at"]);
             expect(cleared.every((cookie) => cookie.value === "")).toBe(true);
         });
 

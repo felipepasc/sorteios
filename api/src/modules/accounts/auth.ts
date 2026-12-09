@@ -183,7 +183,7 @@ export const auth = betterAuth({
     },
 
     advanced: {
-        cookiePrefix: "auth",
+        cookiePrefix: "sorteios",
         // O `x-forwarded-for` que chega aqui é escrito por nós com o IP já validado (auth-routes.ts).
         ipAddress: { ipAddressHeaders: ["x-forwarded-for"] },
         database: { generateId: () => uuidv7() },

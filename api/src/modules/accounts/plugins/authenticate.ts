@@ -20,7 +20,7 @@ declare module "fastify" {
     }
 }
 
-export const JWT_COOKIE = "auth_jwt";
+export const JWT_COOKIE = "sorteios_jwt";
 
 const JWKS_TTL_MS = 10 * 60 * 1000;
 

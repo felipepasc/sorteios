@@ -20,7 +20,7 @@ describe("cadastro e entrada com senha", () => {
     it("cria a conta e já entra", async () => {
         const response = await signUp(app);
 
-        const sessionCookie = response.cookies.find((cookie) => cookie.name === "auth.session_token");
+        const sessionCookie = response.cookies.find((cookie) => cookie.name === "sorteios.session_token");
 
         expect(response.statusCode).toBe(200);
         expect(sessionCookie).toBeDefined();

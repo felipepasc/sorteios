@@ -8,8 +8,8 @@ import { MAX_AVATAR_BYTES, removeAvatar, saveAvatar } from "@/modules/accounts/s
 import { anonymizeUser, getProfile, updateProfile } from "@/modules/accounts/services/profile";
 
 const COOKIES_TO_CLEAR = [
-    "auth.session_token",
-    "__Secure-auth.session_token",
+    "sorteios.session_token",
+    "__Secure-sorteios.session_token",
     JWT_COOKIE,
     `${JWT_COOKIE}_expires_at`,
 ];

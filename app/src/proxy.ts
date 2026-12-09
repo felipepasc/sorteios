@@ -2,8 +2,8 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 const SESSION_COOKIES = [
-    "auth.session_token",
-    "__Secure-auth.session_token",
+    "sorteios.session_token",
+    "__Secure-sorteios.session_token",
 ];
 
 export function proxy(request: NextRequest) {

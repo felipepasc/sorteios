@@ -55,8 +55,8 @@ describe("link único", () => {
         const first = await openLink();
         const second = await openLink();
 
-        const firstEnters = first.cookies.some((cookie) => cookie.name === "auth.session_token");
-        const secondEnters = second.cookies.some((cookie) => cookie.name === "auth.session_token");
+        const firstEnters = first.cookies.some((cookie) => cookie.name === "sorteios.session_token");
+        const secondEnters = second.cookies.some((cookie) => cookie.name === "sorteios.session_token");
 
         expect(firstEnters).toBe(true);
         expect(secondEnters).toBe(false);
