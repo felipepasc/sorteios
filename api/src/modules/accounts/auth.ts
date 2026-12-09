@@ -33,10 +33,10 @@ const RATE_LIMIT_RULES = {
     "/reset-password": limit(MINUTE_SECONDS, 5),
     "/passkey/verify-authentication": limit(MINUTE_SECONDS, 10),
     "/sign-in/email": limit(MINUTE_SECONDS, 5),
-    "/sign-up/email": limit(HOUR_SECONDS, 3),
-    "/sign-in/magic-link": limit(HOUR_SECONDS, 3),
-    "/request-password-reset": limit(HOUR_SECONDS, 3),
-    "/forget-password": limit(HOUR_SECONDS, 3),
+    "/sign-up/email": limit(HOUR_SECONDS, 10),
+    "/sign-in/magic-link": limit(HOUR_SECONDS, 10),
+    "/request-password-reset": limit(HOUR_SECONDS, 10),
+    "/forget-password": limit(HOUR_SECONDS, 10),
 };
 
 /** Quem entra sem nome (link único de e-mail novo) fica com a parte do e-mail antes do @. */

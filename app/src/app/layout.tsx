@@ -22,7 +22,6 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://sorteios.felipepasc.com"),
   title: "Sorteios",
   description: "Amigo secreto e sorteios online: crie a sala, convide pelo link e deixe o sorteio com a gente.",
-  manifest: "/manifest.webmanifest",
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
