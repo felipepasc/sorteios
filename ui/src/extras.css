@@ -1,0 +1,37 @@
+/* O que os fronts precisam além do tema do `globals.css`: a entrada das telas e a folha dos cartões. */
+
+@theme {
+  --animate-screen-in: screen-in 200ms ease-out;
+
+  @keyframes screen-in {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/*
+ * Folha: cartão, tabela e painel em `bg-card` com fio de 1px na cor da borda (dentro do `box-shadow`) e sombra quase nula.
+ */
+@utility sheet {
+  background-color: var(--card);
+  color: var(--card-foreground);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sheet);
+}
+
+/* Folha que levanta um pouco no hover (cartão de número, item clicável). */
+@utility sheet-hover {
+  transition: box-shadow 160ms ease-out;
+
+  &:hover {
+    box-shadow: var(--shadow-sheet-lift);
+  }
+}
