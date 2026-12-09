@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "@sorteios/ui/globals.css";
+@import "@sorteios/ui/extras.css";
+
+@source "../components";
+
+@theme {
+  --font-display: var(--font-bricolage), var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* O fundo listrado é da página, não da janela: uma faixa de rolagem reservada ficaria de fora das listras. */
+html {
+  scrollbar-gutter: auto;
+}
